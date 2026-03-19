@@ -1,0 +1,8 @@
+[package]
+name = "space_passphrase"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gen_passphrase = { version = "0.2.0", features = ["bip39_english", "bip39_french"] }
+rand = "0.10.0"
