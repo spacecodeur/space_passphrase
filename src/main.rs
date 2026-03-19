@@ -39,19 +39,22 @@ fn main() {
             .map(|w| w.chars().next().unwrap())
             .collect();
 
-        let mut suffix = String::new();
+        let mut extras: Vec<String> = Vec::new();
         if add_numbers {
-            suffix.push_str(&format!("{}", rng.random_range(0..100u32)));
+            extras.push(format!("{}", rng.random_range(0..100u32)));
         }
         if add_special {
-            suffix.push(*SPECIAL_CHARS.choose(&mut rng).unwrap());
+            extras.push(SPECIAL_CHARS.choose(&mut rng).unwrap().to_string());
         }
 
-        if suffix.is_empty() {
-            println!("- {}  [{}]", words.join(" "), acronym);
-        } else {
-            println!("- {} {}  [{}]", words.join(" "), suffix, acronym);
+        // Insert extras at random positions among the words
+        let mut parts: Vec<String> = words.iter().map(|w| w.to_string()).collect();
+        for extra in extras {
+            let pos = rng.random_range(0..=parts.len());
+            parts.insert(pos, extra);
         }
+
+        println!("- {}  [{}]", parts.join(" "), acronym);
     }
 
     eprintln!("\n--- Pick one of the {} passphrases above. Do not reveal your choice. ---", PASSPHRASE_COUNT);
